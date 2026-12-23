@@ -71,7 +71,7 @@ nav button[aria-current=true],nav button[aria-current=true]:hover:not(:disabled)
 @media(max-width:760px){.cast{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;position:relative}.stage{max-height:34vh}.side{grid-column:1;grid-row:2}.chat{display:none}.cards{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}.cards button{font-size:14px;padding:4px}.scr{padding:8px}.top h2{font-size:19px}.side .top{padding:7px 10px}}
 </style>
 <section class="view cast" id="v-live">
- <div class="stage" id="st"><span class="tag" id="tag">방송 꺼짐</span><span class="tag vw" id="vw" hidden></span><span class="cmb" id="cmb" hidden></span><div class="hype" id="hy" hidden><i></i><span>분위기</span></div><div class="off" id="off"><button class="go" id="on">방송 켜기</button></div></div>
+ <div class="stage" id="st"><span class="tag" id="tag">방송 꺼짐</span><span class="tag vw" id="vw" hidden></span><span class="cmb" id="cmb" hidden></span><div class="hype" id="hy" hidden><i></i><span>분위기</span></div><button class="ttl" id="ttl" title="방송 정보 바꾸기"></button><div class="off" id="off"><button class="go" id="on">방송 켜기</button></div></div>
  <div class="quests" id="qs" aria-label="목표"></div>
  <div class="chat"><div id="chat" class="log" tabindex="0" aria-label="채팅 기록"></div><button class="newc" hidden>새 채팅 보기</button></div>
  <div class="side"><div class="top"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><h2 id="wt">리액션 창</h2><button id="stop" hidden>방송 끄기</button></div><p id="wp"></p><div id="bar"><i></i></div></div><div class="scr"><div class="cards" id="cards"></div></div></div>
@@ -94,7 +94,7 @@ nav button[aria-current=true],nav button[aria-current=true]:hover:not(:disabled)
 </style>
 <section class="view page" id="v-tour" hidden><h2>다른 방송 구경</h2><p>번 돈으로 후원하면 금액에 맞는 리액션 한 편을 보여준다. 본 리액션은 언제든 다시 볼 수 있다. 처음 보는 리액션을 발견하면 내 채널도 홍보돼서 구독자가 늘어난다.</p><div class="grid" id="sts"></div></section>
 <section class="view cast" id="v-watch" hidden>
- <div class="stage" id="st2"><span class="tag on">생방송</span></div>
+ <div class="stage" id="st2"><span class="tag on">생방송</span><span class="tag vw" id="vw2"></span></div>
  <div class="info"><div class="top"><h2 id="sn"></h2><button class="go" id="dopen">후원</button><button id="lopen" aria-expanded="false">본 리액션</button><button id="back">목록으로</button></div><div class="scr" id="slist"></div></div>
  <div class="chat" id="cw"><h3>채팅</h3><div id="chat2" class="log" tabindex="0" aria-label="채팅 기록"></div><button class="newc" hidden>새 채팅 보기</button><form id="cf"><input id="cin" maxlength="120" autocomplete="off" placeholder="스트리머에게 말 걸기" aria-label="채팅 쓰기"><button class="go" id="csend">보내기</button></form><small id="cst" role="status"></small><a id="ailink" href="https://claude.ai/artifact/Ja9Woo3wavJpDocgZYNSPR" target="_blank" rel="noopener" hidden>AI 스트리머랑 진짜 대화하기 (Claude 로그인 필요)</a></div>
  <div class="pop" id="dp" hidden><div role="dialog" aria-modal="true" aria-labelledby="dt"><div class="ph"><h2 id="dt">후원하기</h2><button id="dclose">닫기</button></div>
@@ -112,7 +112,7 @@ table{border-collapse:collapse;background:var(--w);border:3px solid var(--ink)}t
 #toast{position:fixed;left:50%;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:9;width:min(94vw,460px)}#toast div{background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;text-align:center}
 </style>
 <section class="view page" id="v-room" hidden><h2>방 꾸미기</h2><div class="rm"><div class="stage" id="st3"></div><div><div class="seg" id="rseg"></div><div id="r0"><div class="shop" id="shop"></div></div><div id="r1" hidden></div>
-<div id="r2" hidden><p>채널 이름 <input id="nm" maxlength="12" aria-label="채널 이름"></p><h2 style="font-size:22px">지금 후원 확률</h2><p>구독자와 조명 단계가 오르면 고액 확률도 오른다. 구간 안에서는 100원 단위로 무작위.</p><table id="odds"></table><p><button id="rst">처음부터 다시 하기</button></p></div></div></div></section>
+<div id="r2" hidden><p>방송 이름: <b id="i_t"></b><br>스트리머 이름: <b id="i_n"></b></p><p><button id="ne">이름 바꾸기</button></p><h2 style="font-size:22px">지금 후원 확률</h2><p>구독자와 조명 단계가 오르면 고액 확률도 오른다. 구간 안에서는 100원 단위로 무작위.</p><table id="odds"></table><p><button id="rst">처음부터 다시 하기</button></p></div></div></div></section>
 <section class="view page" id="v-book" hidden><h2>도감</h2><div class="seg" id="seg"></div><p id="bp"></p><div class="grid" id="bg"></div></section>
 </main></div><style>
 /* 2.0 */
@@ -120,7 +120,7 @@ body{background:var(--y) radial-gradient(#ffc400 18%,#0000 20%) 0 0/26px 26px}
 button{box-shadow:0 3px 0 var(--ink);transition:transform .06s,box-shadow .06s}button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--ink)}button:disabled{box-shadow:none}
 .stage,.chat,.side,.info,.it,.sc,.pop>div{box-shadow:0 5px 0 var(--ink)}.view{padding-bottom:20px;animation:fi .22s}@keyframes fi{from{opacity:0;transform:translateY(7px)}}
 .stat{position:relative}.fl{position:absolute;left:0;top:-4px;font:800 16px 'Gothic A1',sans-serif;color:#0b7a34;white-space:nowrap;animation:fl 1.3s both;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}.fl.dn{color:var(--red)}@keyframes fl{to{transform:translateY(-20px);opacity:0}}
-.vw{left:86px}.hype{position:absolute;left:0;right:0;bottom:0;height:20px;background:#191512cc}.hype i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#ef3340);transition:width .3s}.hype span{position:absolute;left:10px;top:0;color:#fff;font-size:13px;font-weight:800;line-height:20px}
+.vw{left:86px}.ttl{position:absolute;left:10px;top:38px;min-height:0;padding:1px 9px;font-size:14px;background:#fffdf6e0;border-radius:7px;box-shadow:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nf label{display:block;font-weight:800;margin:12px 0}#nf input{display:block;width:100%;margin-top:5px;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;background:#fff;font-weight:700}.hype{position:absolute;left:0;right:0;bottom:0;height:20px;background:#191512cc}.hype i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#ef3340);transition:width .3s}.hype span{position:absolute;left:10px;top:0;color:#fff;font-size:13px;font-weight:800;line-height:20px}
 #st .cap{bottom:calc(5% + 18px)}.fever .hype i{background:linear-gradient(90deg,#ff4fa3,#ffd21f,#3ec5ff,#ff4fa3);background-size:200% 100%;animation:hu 1s linear infinite}@keyframes hu{to{background-position:200% 0}}
 .stage.fever{border-color:#ff4fa3;box-shadow:0 0 0 4px var(--y),0 0 26px 8px #ff4fa3}
 .cmb.hot{background:var(--red);color:#fff;font-size:20px;animation:po .4s infinite alternate}@keyframes po{to{transform:scale(1.12)}}
@@ -140,7 +140,8 @@ button{box-shadow:0 3px 0 var(--ink);transition:transform .06s,box-shadow .06s}b
 @media(max-width:760px){.view{padding-bottom:14px}#v-live{grid-template-rows:auto auto minmax(0,1fr)}#v-live .side{grid-row:3}#v-live .stage{max-height:32vh}.quests{gap:5px}.quests div{font-size:13px;padding:3px 6px 5px;line-height:1.15}.rm{grid-template-columns:minmax(0,1fr)}#st3{position:relative}.fl{top:auto;bottom:-14px}.vw{left:80px}}
 </style>
 <div class="pop" id="ep" hidden><div role="dialog" aria-modal="true" aria-label="방송 결산"><div class="ph"><h2>방송 결산</h2></div><div id="eb"></div><button class="go full" id="eok">확인</button></div></div>
-<div class="pop" id="sp" hidden><div role="dialog" aria-modal="true" aria-label="설정"><div class="ph"><h2>설정</h2></div><button class="tog" id="s_mus"><span>배경음악</span><b>켬</b></button><button class="tog" id="s_snd"><span>효과음</span><b>켬</b></button><button class="tog" id="s_tts"><span>후원 읽어주기</span><b>끔</b></button><p><button class="full" id="how">게임 방법 보기</button></p><button class="go full" id="sok">닫기</button></div></div>
+<div class="pop" id="sp" hidden><div role="dialog" aria-modal="true" aria-label="설정"><div class="ph"><h2>설정</h2></div><button class="tog" id="s_mus"><span>배경음악</span><b>켬</b></button><button class="tog" id="s_snd"><span>효과음</span><b>켬</b></button><button class="tog" id="s_cs"><span>채팅 속도</span><b>보통</b></button><button class="tog" id="s_tts"><span>후원 읽어주기</span><b>끔</b></button><p><button class="full" id="how">게임 방법 보기</button></p><button class="go full" id="sok">닫기</button></div></div>
+<div class="pop" id="np" hidden><div role="dialog" aria-modal="true" aria-labelledby="nh"><div class="ph"><h2 id="nh">내 방송 정보</h2></div><form id="nf"><label>방송 이름<input id="n_t" maxlength="16" autocomplete="off" placeholder="비워두면 이름 + 방송"></label><label>스트리머 이름<input id="n_n" maxlength="12" autocomplete="off" placeholder="다른 사람들이 부를 이름"></label><button class="go full" id="n_ok">저장</button></form></div></div>
 <div class="pop" id="tp" hidden><div role="dialog" aria-modal="true" aria-label="게임 방법"><div id="tb"></div><button class="go full" id="tn">다음</button></div></div>
 <div id="toast" role="status"></div>
 <script>
@@ -1664,6 +1665,90 @@ const ACH=[['첫 후원','후원을 처음 받았다',s=>s.cnt>0],['찰떡 입�
 const LOOK0={h:0,hc:'#5b3a22',s:'#ffdcb8',c:'#ef3340',a:'headset',w:'#ffe7a0'};
 const CZ={s:['#ffe6d3','#ffdcb8','#f0c7a0','#d99a6c','#b97a4b','#8a5a3a'],hc:['#1c1c1c','#5b3a22','#a1662f','#e0b050','#f06292','#7e57c2','#42a5f5','#66bb6a','#cfcfcf','#ef5350'],c:['#ef3340','#ff7043','#ffb300','#43a047','#26a69a','#0288d1','#3f51b5','#7b1fa2','#ec407a','#37474f','#eceff1'],h:[0,10,3,8,2,1,9,4,5,7,6],hn:{0:'짧은 머리',10:'가르마',3:'뾰족 머리',8:'모자',2:'단발',1:'긴 머리',9:'옆 묶음',4:'양 갈래',5:'올림머리',7:'뽀글머리',6:'민머리'},
 a:[['none','없음',0],['headset','헤드셋',0],['glasses','안경',1e4],['ribbon','리본',3e4],['shades','선글라스',5e4],['beret','베레모',1e5],['mustache','콧수염',2e5],['dog','강아지 귀',5e5],['cat','고양이 귀',1e6],['nightcap','수면 모자',2e6],['goggles','고글',3e6],['antenna','안테나',7e6],['chef','셰프 모자',1e7],['dino','공룡 탈',3e7],['tophat','마술사 모자',5e7],['gat','갓',1e8],['halo','천사 고리',1e9],['crown','왕관',1e10]]};
+const LIFE=[];
+/* 자주 보이는 시청자: 닉네임, 성격 */
+const VC=[['물음표살인마','뭐든 질문한다'],['반말하는고구마','툭툭 반말, 정은 많다'],['새벽세시','감성적이고 조용하다'],['찐팬1호','오래된 팬이라 옛날 얘기를 꺼낸다'],['태클요정','장난스럽게 딴지를 건다'],['칭찬폭격기','무조건 칭찬한다'],['점심뭐먹지','결국 음식 얘기로 간다'],['지나가던수달','처음 온 척한다'],['통계청장','뭐든 숫자로 말한다'],['엄마몰래봄','들킬까 봐 조마조마하다'],['리액션감별사','리액션에 점수를 매긴다'],['뒷북장인','다 끝난 얘기를 뒤늦게 한다'],['걱정인형','늘 걱정이 많다'],['드립은사랑','말장난을 한다'],['조용히웃음','짧게만 말한다'],['정리해드림','상황을 한 줄로 정리한다'],['고양이집사2호','고양이 얘기를 섞는다'],['막차탄직장인','피곤하지만 즐거워한다'],['과몰입중','모든 걸 드라마처럼 본다'],['현실친구','솔직하게 말한다'],['우리동네소식통','소문을 전한다'],['감자도리','느긋하고 엉뚱하다'],['응원단장','기운을 북돋운다'],['논리왕','따져보길 좋아한다']];
+const castOf=i=>[0,5,11,14,19,22].map(k=>VC[(i*7+k)%VC.length]);
+/* 시청자끼리 주고받는 대화 (/ 로 다음 사람) */
+const TH=`오늘 급식 뭐 나왔어?/돈가스/부럽다 우리는 가지볶음/가지 맛있는데/너 뭐야 신고
+이 방송 언제부터 봤어요?/저는 어제부터/저는 작년부터요/와 선배님이네
+다들 몇 살이에요/그런 건 묻는 거 아니야/저 40대인데요/형님 오셨습니까
+비 오는 사람?/여기 옴/여기는 맑은데/어디길래
+숙제 있는 사람 손/손/손/너희 지금 하러 가/싫은데
+노래 추천 좀/신나는 거 아니면 잔잔한 거?/잔잔한 거/그럼 빗소리나 들어
+라면 물 얼마나 넣어요/봉지 뒤에 적혀 있음/읽기 귀찮아서 물어봄/550이요
+내일 월요일 아니지?/아니야 안심해/휴 살았다
+누가 후원 좀 해줘/너가 해/나 용돈 3천원 남음/그럼 채팅으로 응원하자
+방금 뭐라고 했어요?/못 들었어 과자 먹느라/나도/다시보기 언제 올라와요
+탕수육 부먹 찍먹/찍먹/부먹/그냥 먹어/얘 말이 맞다
+나 감기 걸림/약 먹었어?/귀찮아서 안 먹음/먹고 와 기다릴게
+이 형 몇 시까지 해요/졸릴 때까지/그럼 나도 그때까지/너 내일 학교 가잖아
+저 처음 왔는데 뭐 하는 방송이에요/리액션 보는 방송/재밌어요?/보다 보면 못 나감
+휴대폰 배터리 3퍼/충전기 꽂아/멀어서 못 감/이불 밖은 위험하지
+고양이 키우는 사람/저요 두 마리/사진 보여줘/여기 채팅만 돼
+오늘 뭐 좋은 일 있었어요?/편의점에서 1+1 샀어요/그거 큰 일이지/인정
+나 방금 넘어짐/괜찮아?/마음이 아픔/그건 약도 없다
+여기 진짜 착한 사람 많다/너도 착해/뭐야 감동/갑자기 훈훈
+겨울엔 붕어빵이지/팥 슈크림?/팥/친구 하자/나는 슈크림/그래도 친구 하자
+다들 방 불 껐어?/켜고 봄/눈 나빠져 켜/네 엄마
+주말에 뭐 해/자/그다음엔?/또 자/완벽한 계획이네
+운동 시작한 지 3일째/오 대단/근데 어제 쉼/그럼 이틀째잖아
+첫눈 봤어요?/나 자느라 못 봄/다음에 또 와/위로 고마워
+키보드 뭐 써요/집에 있던 거/최고네/나도 그거 씀
+치킨 시켰다/어디 거/그건 비밀/한 입만/화면에 대고 아 해
+저만 소리 끊겨요?/나는 괜찮은데/껐다 켜봐/됐다 고마워요
+구독 누른 사람/눌렀지/두 번 누르면 취소돼/헐 그래서 취소됐구나
+나 오늘 생일/축하해/축하해요/케이크는?/귤에 촛불 꽂음/낭만 있다
+이 시간에 깨어 있는 사람들 뭐야/너는?/나도 그 사람들/반갑다
+시험 망했어/다음에 잘 보면 되지/다음이 내일이야/그럼 지금 나가/5분만
+말투 왜 다 비슷해/우리 다 같은 사람임/뭐라고?/농담이야
+책 읽는 사람 있어요?/채팅도 글이지/오 그러네/그럼 나 독서왕
+버스 놓침/다음 거 몇 분/17분/그럼 방송 볼 시간 생겼네
+방금 웃다가 물 뿜음/키보드 괜찮아?/안 괜찮아/묵념
+누나가 자꾸 뭐 보냐고 함/같이 봐/이미 옆에서 보는 중/누나 안녕하세요
+귤 몇 개까지 먹어봤어/열두 개/손 노래졌겠다/발도 노래짐
+다음 생엔 뭐로 태어날래/이불/왜/항상 따뜻하잖아
+오늘 하루 한 단어로/피곤/배고픔/무사/마지막 사람 좋다`.split('\n').map(l=>l.split('/'));
+/* 내가 채팅을 치면 다른 시청자가 받아준다 */
+const MENT={q:'오 좋은 질문/저도 그거 궁금했어요/{n}님 대신 물어봐줘서 고마워요/이건 대답해야지/나도 답 기다리는 중/질문 센스 있다/그러게 왜지/{n}님 날카롭네'.split('/'),h:'{n}님 하이/어서 와요 {n}님/{n}님 오셨다/반가워요/{n}님 자리 맡아놨어요/왔다 왔다/안녕하세요/오늘도 왔네요 {n}님'.split('/'),
+e:'{n}님 말 공감/인정/그건 맞지/{n}님 은근 웃김/오 {n}님이다/나도 그 생각함/{n}님 채팅 왜 이렇게 잘 쳐/듣고 보니 그러네/이 대화 좋다/{n}님 그거 진짜예요?/어 나도 그랬는데/반대 의견 있습니다/둘이 친해 보여/{n}님 말투 따뜻하다/여기 {n}님 팬 있어요/그 얘기 더 해줘요/고개 끄덕이는 중/저는 좀 다르게 생각해요/{n}님 덕에 방송 길어진다'.split('/'),
+d:'{n}님 후원 감사합니다/{n}님 통 크다/메시지 귀엽다/{n}님 최고/나 대신 후원해줘서 고마워요/{n}님 이름 외웠다/멋지다/이 맛에 {n}님 옆자리 앉지'.split('/')};
+CH.idle.push(...'방금 하품했는데 옮은 사람/의자 바퀴 고장 남/오늘 양말 짝짝이로 신음/이거 틀어놓고 청소 중/설탕 넣은 계란말이 맞지/내 발 저림/창문 열었더니 시원하다/밖에 개 짖는다/물 끓는 소리 들려서 나갔다 옴/방송 보다가 정류장 지나침/오늘따라 시간이 느리다/이불 새로 빨았더니 천국/안경 어디 뒀지 쓰고 있었네/친구가 잠수 탐/동생이 과자 뺏어 감/엄마가 귤 갖다줌/오늘 버스에서 자리 양보함/택배 문 앞에 왔대요/손 시려서 오타 남/나 채팅 처음 쳐봐요/글씨 작아서 폰 가까이 댐/옆집에서 피아노 친다/방금 정전됐다가 돌아옴/치약 다 짜서 씀/오늘 하늘 봤어요?/노을 예뻤어요/우산 또 잃어버림/계단으로 올라왔더니 숨차다/나 오늘 칭찬 들음/사장님이 일찍 보내줌/학원 끝/알바 쉬는 시간/도서관이라 소리 없이 봄/자막 있으면 좋겠다/할머니랑 같이 보는 중/내일 소풍/내일 이사 가요/새 신발 샀다/머리 자르고 후회 중/단발 도전할까/오늘 저녁은 볶음밥/김치 없으면 못 살아/고구마 굽는 중/아이스크림은 겨울이지/탄산 다 빠졌다/얼음 와그작/커피 두 잔째/잠 안 온다/꿈에서 이 방송 나옴/베개 뒤집으면 시원함/이어폰 한쪽만 들림/화면 돌리니까 크게 보인다/방송 켜놓고 잔 적 있음/알림 듣고 뛰어옴/늦었다 뭐 하고 있었어요/여기 분위기 따뜻해/오늘 처음 웃었다/덕분에 기분 풀림/고민 있었는데 까먹음/이런 시간이 좋다/채팅 읽는 재미도 있네/다들 오래오래 봐요/한 명씩 인사하자/출석 체크/지각했습니다/저 왔어요/잠깐 나갔다 올게요/돌아왔습니다/혼자 보기 아깝다/배경음악 좋다/방 구경하는 재미/저 소품 뭐예요/조명 분위기 있다/카메라 각도 바꿨어요?/머리 스타일 바뀐 듯/옷 색깔 잘 어울려요/목 쉰 것 같은데 물 드세요/무리하지 마세요/천천히 해도 돼요/오늘 컨디션 어때요/웃음 참기 실패/입꼬리가 안 내려감/볼 아파요 웃어서/이 장면 저장/다음 주에도 해요?/시리즈로 만들어줘요/명언이다/받아 적었습니다/지금 나만 배고파?/치즈 떡볶이 생각난다/나도 끼워줘/여기 몇 명 살아요/방송국 견학 가고 싶다/언젠가 만나면 인사할게요/간식 창고 털었다/발 시려/담요 두 겹/손난로 터짐/눈사람 만들고 옴'.split('/'));
+/* 스트리머 혼잣말 추가 */
+const TALK2=`혼자 먹는 밥도 여기선 혼자가 아니네요/굶지 마세요 그게 제일 속상해/반찬은 나눠야 맛있어요
+연습은 배신 안 한대 가끔은 해/오늘 참치마요 품절이더라/못해도 돼 접속은 해
+틀려도 끝까지 부르는 게 노래예요/목캔디 레몬 맛 드실 분/음정은 도망가도 기분은 남아요
+화분 이름은 튼튼이예요/채팅 있으니까 안 무섭다 진짜로/무서우면 무섭다고 해도 돼요
+이 돌은. 강가에서 주웠습니다./화난 분도. 사정이 있더군요./농담이었습니다. 방금 거.
+오늘 하루는... 괜찮았어요?/이 빗소리는 바닷가 거예요.../천천히 숨 쉬어도 돼요...
+쉬는 것도 세트에 들어갑니다/남이랑 비교하지 말고 어제랑 합시다/다치면 강해지는 게 아닙니다
+레시피보다 혀를 믿으세요/소금은 높은 데서 뿌리는 겁니다/마지막 손님이 제일 기억나더라고요
+오늘 네 시간 채웠다/귤 먹을래요 하나 남았는데/물 마시고 다시 해요
+틀린 선은 안 지워요 그게 저예요/오늘 하늘은 고집 센 파랑이네/조카가 저보다 잘 그려요
+관객 세 명이어도 끝까지 춥니다/슬픈 날엔 박자를 조금 빠르게/무릎아 오늘도 부탁한다
+미루면 물때가 지나가요/커피 한 잔 더 있는데/그 고기 진짜 컸다니까 반만 믿어요
+집이 어디냐고요 오늘은 여기요/저 별은 숟가락자리 제가 정함/불 앞에선 말이 술술 나와요
+오늘은 짧게 걸었어요 그래도 좋았죠/동네 분들 이름 다 외웠어요/꼬리 흔드는 거 보면 다 풀려
+원고 위에 또 누웠습니다/검은 옷은 포기했어요/정 준 적 없는데 왜 제 무릎이죠
+때 되면 다 익어/큰물도 지나가더라고/전화 올 때가 됐는디
+밥 때 놓치면 서럽다/할 말은 그날 해라 미루지 말고/글자 큰 채팅이 좋다 할미는
+실패해도 웃으셨으면 성공입니다/비둘기 망고가 삐졌습니다/거짓말은 안 합니다 속임수만 씁니다
+맞춤법 틀린 가사는 못 참아/첫 곡은 원래 다 촌스러워 괜찮아/새벽 공기에서 라임 냄새가 나
+제 양말도 한 짝이 없어요/나쁜 점괘는 안 읽어요/답은 이미 알고 계시던데요
+질문 쓸모없어도 됩니까 처리 중/비 오는 날은 관절음 주의/고마움의 단위를 찾는 중
+이불은 위대한 발명임/혼자 먹는 거 아직도 신기함/보고서 또 미룸 떡볶이 때문
+오늘도 한 장 썼소 글씨가 웃소/체통도 가끔 쉬어야 하오/달이 밝으니 시가 나오려 하오
+작은 팔로 할 수 있는 거 다섯 개째/탈 안은 생각보다 조용해요/안아주는 건 자신 있어요
+좋은 소식만 모은 수첩이 있습니다/확인되지 않은 소식은 전하지 않습니다/바지는 묻지 말아주십시오
+조용하면 불안해서 하나 할게요/딸한테 써먹을 개그 고르는 중/지금 웃음 1초 늦게 온 분 감사해요
+틀렸다 신난다/저도 몰라요 그래서 재밌어요/밥 먹는 거 또 까먹었네
+벤치에 있는 선수도 봐주십시오/포기 아니고 교체입니다/평소엔 이렇게 작게 말합니다
+돌아가는 길이 나쁜 길은 아니에요/라디오에 사연 하나 보냈어요 비밀입니다/고구마 식기 전에 먹어야 하는데
+어묵 사장님이 인사해줬어/생일에 누가 와줬으면 좋겠다 농담/이거 배우면 되는 거지
+편지 받아본 지 오래됐네요/치킨이 문 앞까지 온다니/제 얘기 기억해 주실래요
+열심히 안 해도 돼 음냐/3번 베개 어디 갔지/다 듣고 있었어 zz`.split('\n').map(l=>l.split('/'));
+TALK2.forEach((l,i)=>TALK[i].push(...l));
+const MOOD=['평소보다 들떠 있다','조금 피곤하지만 티를 안 낸다','괜히 옛날 생각이 난다','장난치고 싶다','차분하다','사소한 일로 기분이 좋다','약간 예민하다','누군가에게 고맙다','호기심이 많다','조용히 듣고 싶다','의욕이 넘친다'];
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sin=Math.sin,PI=Math.PI;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1676,14 +1761,15 @@ const tier=n=>cl(Math.floor(Math.log10(n)+1e-9)-2,0,8);
 
 /* ---------- 저장 ---------- */
 const KEY='reaction-station-v1';
-const fresh=()=>({name:'내 채널',money:0,subs:0,max:0,used:{},up:{room:0,mic:0,light:0,pc:0,chair:0,manager:0,neon:0,cat:0},col:{},best:0,cnt:0,hit:0,bc:0,snd:true,mus:true,tts:false,talk:{},gv:{},look:{...LOOK0},own:[],reg:{},ach:[],q:[],fev:0,rq:0,sg:0,tut:0});
+const fresh=()=>({name:'초보스트리머',title:'',cs:1,mm:{},money:0,subs:0,max:0,used:{},up:{room:0,mic:0,light:0,pc:0,chair:0,manager:0,neon:0,cat:0},col:{},best:0,cnt:0,hit:0,bc:0,snd:true,mus:true,tts:false,talk:{},gv:{},look:{...LOOK0},own:[],reg:{},ach:[],q:[],fev:0,rq:0,sg:0,tut:0});
 let S=fresh();
-const load=d=>{if(d&&typeof d.money==='number'){const f=fresh();S={...f,...d,up:{...f.up,...d.up},talk:d.talk||{},gv:d.gv||{},look:{...LOOK0,...d.look},tut:d.tut??(d.cnt>0?1:0)}}};
+const load=d=>{if(d&&typeof d.money==='number'){const f=fresh();S={...f,...d,up:{...f.up,...d.up},talk:d.talk||{},gv:d.gv||{},mm:d.mm||{},look:{...LOOK0,...d.look},tut:d.tut??(d.cnt>0?1:0)}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dispatchEvent(new CustomEvent('reactionstation:save'))};
 /* 로그인 저장을 붙일 때 쓰는 통로: 저장될 때마다 reactionstation:save 이벤트가 나고, get으로 읽고 set으로 불러온다 */
 window.ReactionStation={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{load(d);save();location.reload()}};
 window.claude?.hot?.snapshot?.(()=>S);
+const title=()=>S.title||S.name+' 방송';
 
 /* ---------- 리액션 해금 순서 ---------- */
 const ALL=MINE.flat(),BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
@@ -1790,7 +1876,7 @@ if(l){const rc=['','#e57373','#4db6ac','#5c6bc0','#ffb74d','#ab47bc'][l];s+=`<el
  s+=`<g><rect x="36" y="98" width="50" height="56" fill="#fffdf6" ${K}/><path d="M61 106l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#ffb300"/><rect x="100" y="92" width="44" height="60" fill="#1769d2" ${K}/><circle cx="122" cy="114" r="10" fill="#fffdf6"/><path d="M122 124v16M112 142h20" stroke="#fffdf6" stroke-width="5" stroke-linecap="round"/></g>`}
 if(l>1)s+=`<g><path d="M378 300q-20 -34 -30 -30M380 300q0 -46 8 -58M382 300q18 -30 30 -26" fill="none" stroke="#191512" stroke-width="11" stroke-linecap="round"/><path d="M378 300q-20 -34 -30 -30M380 300q0 -46 8 -58M382 300q18 -30 30 -26" fill="none" stroke="#43a047" stroke-width="5" stroke-linecap="round"/><path d="M364 294h32l-4 28h-24z" fill="#ef7c45" ${K}/></g>`;
 s+=l===0?sky(0,410,28,130,40)+`<path d="M60 0q14 60 -8 90M80 20q20 20 8 60" stroke="#0002" stroke-width="5" fill="none"/>`:sky(l,[0,410,390,380,350,330][l],[0,40,34,30,24,18][l],[0,140,180,210,250,290][l],[0,100,115,130,145,165][l]);
-if(u.neon){const c=['','#ff5a7a','#ff5a7a','#3ec5ff','#ffd21f','#7dffcf'][u.neon];s+=`<g class="neon"><rect x="196" y="22" width="${120+u.neon*4}" height="42" rx="10" fill="#191512" stroke="${c}" stroke-width="4"/><text x="${256+u.neon*2}" y="51" text-anchor="middle" font-size="21" font-weight="800" fill="${c}">${u.neon>1?esc(S.name).slice(0,7):'생방송'}</text></g>`;if(u.neon>3)s+=`<path d="M10 80H190" stroke="${c}" stroke-width="5"/><path d="M10 92H190" stroke="#ff5a7a" stroke-width="5"/>`}
+if(u.neon){const c=['','#ff5a7a','#ff5a7a','#3ec5ff','#ffd21f','#7dffcf'][u.neon];s+=`<g class="neon"><rect x="196" y="22" width="${120+u.neon*4}" height="42" rx="10" fill="#191512" stroke="${c}" stroke-width="4"/><text x="${256+u.neon*2}" y="51" text-anchor="middle" font-size="${u.neon>1?Math.min(21,(112+u.neon*4)/Math.max(1,title().length)*1.02).toFixed(1):21}" font-weight="800" fill="${c}">${u.neon>1?esc(title()):'생방송'}</text></g>`;if(u.neon>3)s+=`<path d="M10 80H190" stroke="${c}" stroke-width="5"/><path d="M10 92H190" stroke="#ff5a7a" stroke-width="5"/>`}
 /* 책상과 컴퓨터 */
 const mx=u.pc<2?1:u.pc<3?2:3;for(let i=0;i<mx;i++){const x=26+i*62,q=u.pc?56:46;s+=`<rect x="${x}" y="${u.pc?162:172}" width="${q}" height="38" rx="4" fill="#191512"/><rect x="${x+4}" y="${u.pc?166:176}" width="${q-8}" height="28" fill="${['#8fb7c9','#59b9f5','#ff8a80','#ffd21f'][(i+u.pc)%4]}"/>${[0,1,2].map(k=>`<rect class="ln" style="animation-delay:${(i+k)*.4}s" x="${x+8}" y="${(u.pc?171:180)+k*7}" width="${(q-16)*[.9,.6,.75][(i+k)%3]}" height="3" rx="1.5" fill="#fff"/>`).join('')}<path d="M${x+q/2} 200v12" ${K}/>`}
 s+=`<rect x="8" y="211" width="206" height="14" rx="4" fill="#a4693a" ${K}/><path d="M22 225V300M200 225V300" stroke="#191512" stroke-width="10"/>`;
@@ -1869,14 +1955,22 @@ const redraw=()=>{A.set(roomBg(S.up),S.look);C.set(roomBg(S.up),S.look)};
 
 /* ---------- 공통 화면 ---------- */
 const toast=m=>{const d=document.createElement('div');d.textContent=m;$('toast').append(d);while($('toast').children.length>3)$('toast').firstChild.remove();setTimeout(()=>d.remove(),3200)};
-const say=(box,l,don,nm)=>{const p=document.createElement('p'),b=document.createElement('b');if(don)p.className=don===1?'d':don;b.textContent=nm||pick(NA)+pick(NB);b.style.color=don?'#191512':pick(['#b3261e','#1769d2','#6a3fb5','#8a5a00','#00695c']);p.append(b,l);
+const say=(box,l,don,nm)=>{const p=document.createElement('p'),b=document.createElement('b');if(don)p.className=don===1?'d':don;b.textContent=nm||pick(NA)+pick(NB);b.style.color=don?'#191512':['#b3261e','#1769d2','#6a3fb5','#8a5a00','#00695c'][[...b.textContent].reduce((a,c)=>a+c.codePointAt(0),0)%5];p.append(b,l);
  /* 맨 아래를 보고 있을 때만 따라 내려간다. 위로 올려 읽는 중이면 그대로 둔다 */
  const end=don==='me'||box.scrollHeight-box.scrollTop-box.clientHeight<50,top=box.scrollTop;box.append(p);let cut=0;while(box.children.length>200){cut+=box.firstChild.offsetHeight+8;box.firstChild.remove()}
  if(end)box.scrollTop=box.scrollHeight;else{box.scrollTop=Math.max(0,top-cut);box.nextElementSibling.hidden=false}};
 for(const id of['chat','chat2']){const b=$(id),n=b.nextElementSibling;n.onclick=()=>{b.scrollTop=b.scrollHeight;n.hidden=true};let stick=true;b.onscroll=()=>{stick=b.scrollHeight-b.scrollTop-b.clientHeight<50;if(stick)n.hidden=true};new ResizeObserver(()=>{if(stick)b.scrollTop=b.scrollHeight}).observe(b)}
 /* 웃음이나 놀람 표현만 반복 허용, 나머지는 최근에 나온 말이면 제외 */
 const seen=new WeakMap(),free1=/^[ㅋㅎㄷㅠㅜ?!.]+$/;
-const chat=(box,...pools)=>{let h=seen.get(box);if(!h)seen.set(box,h=[]);for(const p of pools){const c=p.filter(x=>free1.test(x)||!h.includes(x));if(c.length){const l=pick(c);if(!free1.test(l)){h.push(l);if(h.length>48)h.shift()}say(box,l);return}}say(box,pick(LAUGH))};
+const nk=box=>R()<.42?pick(castOf(box.id==='chat'?3:cur?.i||0))[0]:undefined;
+const chat=(box,...pools)=>{let h=seen.get(box);if(!h)seen.set(box,h=[]);for(const p of pools){const c=p.filter(x=>free1.test(x)||!h.includes(x));if(c.length){const l=pick(c);if(!free1.test(l)){h.push(l);if(h.length>100)h.shift()}say(box,l.replaceAll('{n}',S.name),0,nk(box));return}}say(box,pick(LAUGH))};
+/* 시청자 수에 맞춰 채팅 간격이 줄어든다: 몇 명이면 4초쯤, 1만 명이면 1초 안쪽 */
+const gap=v=>cl(4.3-Math.log10(v+1)*.88,.4,4.2)*(.6+R()*.8)*[1.8,1,.6][S.cs??1];
+/* 시청자끼리의 대화: 한 번 시작하면 사이사이에 다음 줄이 나온다 */
+const thr={};const usedT=[];
+const crowd=(box,own,ment)=>{const k=box.id,t=thr[k];if(t&&t.l.length&&R()<.6){const[w,x]=t.l.shift();say(box,x,0,w);return}
+ if((!t||!t.l.length)&&R()<.13){const f=TH.map((_,i)=>i).filter(i=>!usedT.includes(i)),i=pick(f);usedT.push(i);if(usedT.length>26)usedT.shift();const c=shuf(castOf(k==='chat'?3:cur?.i||0)).map(x=>x[0]);while(c.length<6)c.push(pick(NA)+pick(NB));const ns={};thr[k]={l:TH[i].map((x,n)=>[c[n%Math.min(4,TH[i].length)],x])};const[w,x]=thr[k].l.shift();say(box,x,0,w);return}
+ if(ment&&R()<.4){chat(box,ment,CH.idle);return}own&&R()<.4?chat(box,own,CH.idle):chat(box,CH.idle,LAUGH)};
 const fun=p=>R()<.3?(p===CH.big?SHOCK:LAUGH):p;
 let rank=0;const rk=()=>{let i=0;RANK.forEach((r,k)=>{if(S.subs>=r[0])i=k});return i};
 const HV={s:0,m:0};
@@ -1931,7 +2025,7 @@ const settle=r=>{const t=L.tier,g0=L.reg,again=r&&L.rec.includes(r.id),df=r?r.t-
  L.st='react';L.t=ms/1000;L.k=k;bar(0);$('cmb').hidden=L.combo<2;$('cmb').textContent=L.combo+'콤보';$('cmb').classList.toggle('hot',L.combo>4);
  $('wp').textContent=rq?'요청까지 맞혔다! 구독자 1.8배, 후원금 50% 추가.':m>1?'센스 보너스로 더 받았다!':m<1?'실망한 후원자가 절반을 환불했다.':'후원금을 전부 받았다.';
  $('cards').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.remove('tip');if(r&&b.dataset.id===r.id)b.classList.add('pick');else if(!hit&&S.used[b.dataset.id]===2&&BY[b.dataset.id].t===t)b.classList.add('ans')});
- for(let i=0;i<4;i++)L.q.push(CH[k]);save()};
+ for(let i=0,n=4+Math.min(14,Math.log10(L.vw+1)*3|0);i<n;i++)L.q.push(CH[k]);save()};
 const fever=()=>{L.go=0;L.fev=5;S.fev++;L.ss.fev++;ev('fever');$('st').classList.add('fever');big('피버타임!','5번 동안 구독자 2배, 후원금 1.5배');sfx.fever();sfx.crowd();for(let i=0;i<5;i++)L.q.push(CH.big);checkAch()};
 /* 목표 3개 */
 const newQ=()=>{const ks=Object.keys(QT).filter(k=>!S.q.some(q=>q.k===k)&&(k!=='up'||Object.values(S.up).some(v=>v<5))&&(k!=='req'||S.cnt>5)),k=pick(ks);return{k,g:pick(QT[k][1]),p:0}};
@@ -1942,11 +2036,11 @@ const ending=()=>{const s=L.ss;if(!s||s.n<1)return;const sc=(s.hit+s.near*.5)/s.
  $('eb').innerHTML=`<div class="gr g${G}">${G}</div><dl><dt>방송 시간</dt><dd>${mn}분 ${se}초</dd><dt>받은 후원</dt><dd>${s.n}번</dd><dt>번 돈</dt><dd>${won(s.sum)}</dd><dt>구독자</dt><dd>${s.sub>=0?'+':''}${com(s.sub)}명</dd><dt>찰떡</dt><dd>${s.hit}번 (${Math.round(s.hit/s.n*100)}%)</dd><dt>최고 콤보</dt><dd>${s.combo}콤보</dd><dt>가장 큰 후원</dt><dd>${won(s.top)}</dd><dt>오늘의 명장면</dt><dd>${s.bestR||'없음'}</dd></dl><p>${bo?`등급 보너스 +${won(bo)}`:'B등급부터 보너스가 나온다.'}</p>`;
  $('ep').hidden=false;$('eok').focus();sfx[G==='S'||G==='A'?'fever':'ok']();hud();save()};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b&&L.st==='pick')settle(BY[b.dataset.id])};
-$('on').onclick=()=>{ctx();if(!S.tut){tuto(0);return}L.ss={t0:now,n:0,sum:0,sub:0,hit:0,near:0,miss:0,combo:0,top:0,fev:0};L.hy=30;L.fev=0;L.go=0;$('off').hidden=true;$('stop').hidden=false;$('tag').textContent='생방송';$('tag').className='tag on';L.q=[];wait(1.2)};
+$('on').onclick=()=>{ctx();if(!S.tut){tuto(0);return}if(!S.named){names(()=>$('on').click());return}L.ss={t0:now,n:0,sum:0,sub:0,hit:0,near:0,miss:0,combo:0,top:0,fev:0};L.hy=30;L.fev=0;L.go=0;$('off').hidden=true;$('stop').hidden=false;$('tag').textContent='생방송';$('tag').className='tag on';L.q=[];wait(1.2)};
 $('stop').onclick=()=>{if(L.st==='pick'||L.st==='pre'){toast('후원 온 건 리액션하고 끄자');return}L.st='off';L.combo=0;L.fev=0;$('st').classList.remove('fever');$('cmb').hidden=true;A.clear();A.mood='n';$('off').hidden=false;$('stop').hidden=true;$('tag').textContent='방송 꺼짐';$('tag').className='tag';cards(false);$('wp').textContent='방송을 켜면 후원이 들어온다.';save();ending()};
 L.q=[];let chT=0,tk=0;
 let vt=0;const live=dt=>{const on=L.st!=='off';$('hy').hidden=$('vw').hidden=!on;if(!on)return;
- if(L.st==='wait'&&!L.fev)L.hy=Math.max(0,L.hy-dt*.8);$('hy').firstChild.style.width=(L.fev?L.fev/5*100:L.hy)+'%';const tg=Math.max(3,(S.subs+4)**.78*(.5+L.hy/90)*(L.fev?1.8:1));L.vw+=(tg-L.vw)*Math.min(1,dt*.6);vt-=dt;if(vt<0){vt=.7;$('vw').textContent='시청자 '+sh(Math.max(1,L.vw*(.97+R()*.06)));if(!calm&&L.hy>45&&R()<L.hy/110)A.ps.push({e:pick(['❤️','💛','👏','😆']),x:585+R()*40,y:340,vx:-10+R()*16,vy:-70-R()*50,r:0,vr:0,s:17,l:2.6,g:-6,c:'#fff'})}chT-=dt;if(chT<0){chT=L.q.length?.8:cl(3.6-Math.log10(S.subs+1)*.28,1.6,3.6)*(.7+R()*.6);const p=L.q.shift();p?chat($('chat'),fun(p),LAUGH):chat($('chat'),CH.idle)}
+ if(L.st==='wait'&&!L.fev)L.hy=Math.max(0,L.hy-dt*.8);$('hy').firstChild.style.width=(L.fev?L.fev/5*100:L.hy)+'%';const tg=Math.max(3,(S.subs+4)**.78*(.5+L.hy/90)*(L.fev?1.8:1));L.vw+=(tg-L.vw)*Math.min(1,dt*.6);vt-=dt;if(vt<0){vt=.7;$('vw').textContent='시청자 '+sh(Math.max(1,L.vw*(.97+R()*.06)));if(!calm&&L.hy>45&&R()<L.hy/110)A.ps.push({e:pick(['❤️','💛','👏','😆']),x:585+R()*40,y:340,vx:-10+R()*16,vy:-70-R()*50,r:0,vr:0,s:17,l:2.6,g:-6,c:'#fff'})}chT-=dt;if(chT<0){const iv=gap(L.vw);chT=L.q.length?Math.min(.8,iv):iv;const p=L.q.shift();p?chat($('chat'),fun(p),LAUGH):crowd($('chat'))}
  L.t-=dt;if(L.st==='pick'){bar(cl(L.t/L.max,0,1));const s=Math.ceil(L.t);if(s<=4&&s!==tk&&s>0)sfx.tick();tk=s}
  if(L.t<=0)L.st==='wait'?pre():L.st==='pre'?donate():L.st==='pick'?settle(null):(()=>{A.clear();const go=L.go;if(go)fever();wait();if(go)L.t=2.4})()};
 
@@ -1977,7 +2071,7 @@ $('slist').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||lock())return
 $('give').onclick=()=>{const v=val();if(v<100||v>S.money||lock())return;au();pop(0);lo(false);S.money-=v;const msg=$('dmsg').value.trim();$('dmsg').value='';const gv=S.gv[cur.i]||(S.gv[cur.i]={n:0,sum:0});gv.n++;gv.sum+=v;ev('give');pulse('hM','-'+sh(v)+'원',0);const t=tier(v),c=col(cur.i),hi=HID.findIndex(h=>h.n===v);let r,id,capt;
  if(hi>=0){r=HID[hi];id='h'+hi;capt=r.nm;r={...r,sc:HS[hi]}}else{const p=cur.re.filter(x=>x.t===t),nw=p.filter(x=>!c.includes(x.k));r=nw.length&&R()<.75?pick(nw):pick(p);id=r.k;capt=won(v)}
  const nw=!c.includes(id);sfx.don(t);
- say($('chat2'),won(v)+' 후원! '+msg,1,S.name);bq=bq.filter(p=>p.length===1);const big=t>3?CH.big:CH.hit;for(let i=0;i<4+t/2;i++)bq.push(i%3===2?SCH[cur.i]:big);
+ say($('chat2'),won(v)+' 후원! '+msg,1,S.name);bq=bq.filter(p=>p.x);if(msg)ment={t:now+3e4,p:MENT.d};const big=t>3?CH.big:CH.hit;for(let i=0,n=4+t/2+Math.log10(wv+1)*2;i<n;i++)bq.push(i%3===2?SCH[cur.i]:big);
  let g=0;if(nw){c.push(id);ev('find');g=Math.round((6+Math.min(S.subs*.02,cur.subs*.05))*(1+t*.3)*(hi>=0?2:1))}else g=Math.round(Math.min(S.subs*.004+1,v/2000));
  perform(r,v,capt,nw?`새 리액션 발견!<br><small>내 채널 +${com(g)}명</small>`:'',msg);if(msg)ask(msg,v);if(g)addSubs(g);else hud();slist();am();save();if(c.length===TOT&&nw)toast(cur.name+' 리액션 전부 모았다!')};
 let tk2=0,talked=0; /* talked: 이번에 들어와서 대화를 시작했으면 혼잣말을 멈춘다 */
@@ -1985,22 +2079,29 @@ let tk2=0,talked=0; /* talked: 이번에 들어와서 대화를 시작했으면 
 const AIMAX=200,AIMODEL={model:'claude-sonnet-5-6',modelTier:'default',effort:'low',cache:false}; /* 하루 대화 한도와 모델 */
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const quota=()=>{if(S.ai?.d!==day())S.ai={d:day(),n:0};return S.ai};
-const left=()=>Math.max(0,AIMAX-quota().n);
+/* 이 게임의 주인 계정(개발자)은 한도가 없다 */
+let dev=false;if(window.claude?.use)window.claude.use('user').then(u=>u?.isOwner?.()).then(x=>{if(x){dev=true;stat()}}).catch(()=>{});
+const left=()=>dev?Infinity:Math.max(0,AIMAX-quota().n);
 let ai=null,aiOff=0,busy=0,rq=[];
 const aiP=window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);aiP.then(x=>{ai=x;if(!x)aiOff=1;stat()});
 /* Claude 밖(아케이드, 깃허브)에서는 AI 버전 링크를 보여준다 */
 const OUT=!window.claude?.use;$('ailink').hidden=!OUT;
-const stat=m=>$('cst').textContent=m||(busy?`${cur?.name||'스트리머'} 답장 생각하는 중...`:aiOff?OUT?'여기서는 스트리머가 정해진 말로만 대답한다.':'지금은 AI 연결이 안 돼서 정해진 말로만 대답한다.':left()?`오늘 AI 대화 ${left()}/${AIMAX}번 남음. 내 Claude 사용량을 쓴다.`:`오늘 AI 대화 ${AIMAX}번을 다 썼다. 내일 다시 채워지고, 그동안은 정해진 말로 대답한다.`);
+const stat=m=>$('cst').textContent=m||(busy?`${cur?.name||'스트리머'} 답장 생각하는 중...`:aiOff?OUT?'여기서는 스트리머가 정해진 말로만 대답한다.':'지금은 AI 연결이 안 돼서 정해진 말로만 대답한다.':dev?`개발자 계정이라 횟수 제한 없음. 오늘 ${quota().n}번 대화함.`:left()?`오늘 AI 대화 ${left()}/${AIMAX}번 남음. 내 Claude 사용량을 쓴다.`:`오늘 AI 대화 ${AIMAX}번을 다 썼다. 내일 다시 채워지고, 그동안은 정해진 말로 대답한다.`);
 const mem=i=>S.talk[i]||(S.talk[i]=[]);
 const remember=(i,w,x)=>{const m=mem(i);m.push({w,x:String(x).slice(0,300)});if(m.length>20)m.splice(0,m.length-20)};
 const prompt=(s,text,don)=>{const g=S.gv[s.i],h=mem(s.i).slice(0,-1).slice(-8);return `너는 게임 '리액션 방송국' 속 가상의 스트리머 '${s.name}'이다. 컨텐츠는 ${s.cat}.
 성격과 말투: ${PER[s.i]}
-말투 예시: ${[2,5,7,9,11].map(k=>s.re[k].say).join(' / ')}
+${LIFE[s.i]?`살아온 삶 (너만 아는 비밀): ${LIFE[s.i]}
+`:''}오늘 기분: ${MOOD[(Math.floor(Date.now()/864e5)+s.i*7)%MOOD.length]}
+${(S.mm[s.i]||[]).length?`이 사람에 대해 기억하는 것: ${S.mm[s.i].join(' / ')}
+`:''}말투 예시: ${[2,5,7,9,11].map(k=>s.re[k].say).join(' / ')}
 
 지금 생방송 중이고, 시청자 '${S.name}'이 ${don?`${won(don)}을 후원하면서 메시지를 남겼다`:'채팅을 쳤다'}. 캐릭터로서 한국어로 직접 대답하라.
-상대 정보: 채널 구독자 ${sh(S.subs)}명. ${g?`나에게 후원 ${g.n}번, 합계 ${won(g.sum)}.`:'아직 후원한 적 없음.'}
+상대 정보: '${title()}'을 하는 동료 스트리머, 구독자 ${sh(S.subs)}명. ${g?`나에게 후원 ${g.n}번, 합계 ${won(g.sum)}.`:'아직 후원한 적 없음.'}
 
 규칙
+- 살아온 삶은 판단, 취향, 말버릇, 무엇에 웃고 무엇에 멈칫하는지로만 드러낸다. 설정을 소개하듯 먼저 말하지 않는다. 직접 물으면 아주 조금만 흘리거나 말을 돌리고, 오래 이야기한 사이일수록 조금 더 보여준다. 나눈 대화는 지금까지 ${mem(s.i).filter(m=>m.w==='u').length}번이다.
+- 네 생각이 있는 사람처럼 말한다. 무조건 맞장구치지 않고, 의견이 다르면 네 방식대로 말한다. 다른 스트리머와 똑같이 들릴 만한 뻔한 인사나 감탄은 피한다.
 - 메시지 내용에 구체적으로 반응한다. 질문이면 답하고, 가끔 되물어서 대화를 이어간다. 앞 대화를 기억하고 이어간다. 예시 문장을 그대로 쓰지 않는다.
 - ${don?`후원 금액 크기에 맞게 기뻐하고, 메시지에서 해달라는 게 있으면 동작으로 보여준다. 장면 2개.`:'장면 1~2개. 가벼운 말에는 짧게.'} 한 장면의 말은 45자 이내.
 - 전체이용가. 욕설, 야한 말, 혐오, 연애 상대 역할, 위험한 행동 권유는 하지 않고 캐릭터답게 넘긴다. 실존 인물 얘기를 지어내지 않는다.
@@ -2015,12 +2116,12 @@ ${h.length?h.map(m=>(m.w==='u'?S.name:s.name)+': '+m.x).join('\n'):'(처음 대�
 ${S.name}: ${text}
 
 JSON 하나만 출력한다.
-{"beats":[{"say":"말","a":"동작","p":"손에 들 이모지 1개 또는 빈칸","f":"표정","fx":"효과"}],"viewers":["다른 시청자 채팅","다른 시청자 채팅"]}
+{"beats":[{"say":"말","a":"동작","p":"손에 들 이모지 1개 또는 빈칸","f":"표정","fx":"효과"}],"viewers":[{"name":"닉네임","text":"채팅"}],"memo":"상대에 대해 새로 알게 된 사실 한 줄 또는 빈칸"}
 a: ${Object.entries(ACT).map(x=>x.join('=')).join(', ')}
 f: n=보통, happy=웃음, smug=우쭐, wink=윙크, wow=놀람, cry=울음, dead=넋나감, heart=하트눈, star=감격, flat=무표정, talk=말하는중, sleep=졸림
 fx: 빈칸=없음, Z=얼굴확대, D=조명끄기, R=소품비, O=소품공전, P=소품행진, G=거대소품, C=백댄서, S=지진, F=불꽃놀이. 꼭 필요할 때만 쓴다.
-viewers: 이 대화를 본 다른 시청자 2~3명의 짧은 채팅.`};
-const clean=(d,i)=>{const bs=(Array.isArray(d?.beats)?d.beats:[]).slice(0,2).map(b=>{const say=String(b?.say||'').replace(/[{}]/g,'').trim().slice(0,110),e=[...new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(String(b?.p||''))][0]?.segment||'';return{say,a:Object.hasOwn(AN,b?.a)?b.a:'nod',p:/\p{Extended_Pictographic}/u.test(e)?e:'',f:Object.hasOwn(FC,b?.f)?b.f:'',fx:/^[ZDROPGCSF]$/.test(b?.fx)?b.fx:'',main:1}}).filter(b=>b.say);return bs.length?{beats:bs,viewers:(Array.isArray(d.viewers)?d.viewers:[]).slice(0,3).map(x=>String(x).slice(0,40)).filter(Boolean)}:null};
+viewers: 이 대화를 본 다른 시청자 4~5개의 짧은 채팅. ${S.name}에게 말을 걸거나 서로 대꾸해도 된다. 이 사람들 중에서 고른다: ${castOf(s.i).map(v=>`${v[0]}(${v[1]})`).join(', ')}\nmemo: 취미, 고민, 좋아하는 것처럼 다음에 기억하면 반가울 것만 30자 이내로. 이름, 주소, 학교, 연락처 같은 개인정보와 건강 얘기는 적지 않는다.`};
+const clean=(d,i)=>{const bs=(Array.isArray(d?.beats)?d.beats:[]).slice(0,2).map(b=>{const say=String(b?.say||'').replace(/[{}]/g,'').trim().slice(0,110),e=[...new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(String(b?.p||''))][0]?.segment||'';return{say,a:Object.hasOwn(AN,b?.a)?b.a:'nod',p:/\p{Extended_Pictographic}/u.test(e)?e:'',f:Object.hasOwn(FC,b?.f)?b.f:'',fx:/^[ZDROPGCSF]$/.test(b?.fx)?b.fx:'',main:1}}).filter(b=>b.say);return bs.length?{beats:bs,memo:typeof d.memo==='string'?d.memo.replace(/[{}\n]/g,' ').trim().slice(0,50):'',viewers:(Array.isArray(d.viewers)?d.viewers:[]).slice(0,6).map(v=>({nm:castOf(i).find(c=>c[0]===v?.name)?.[0]||pick(castOf(i))[0],x:String(v?.text??(typeof v==='string'?v:'')).trim().slice(0,45)})).filter(v=>v.x)}:null};
 const canned=(s,text,don)=>({beats:[{say:don?`${text.slice(0,40)}... 잘 읽었어요 ${S.name}님`:/안녕|ㅎㅇ|하이/.test(text)?`${S.name}님 어서 와요`:/[?？]/.test(text)?'음 그건 비밀로 할게요':pick(TALK[s.i]),a:don?'bow':'wave',p:'',f:'',fx:'',main:1}],viewers:[]});
 const hold=x=>{if(!B.sq){B.clear();if(x)B.add('say',esc(x))}};
 const pend=[];const ask=async(text,don,s=cur)=>{if(cur===s){talked=1;hold('...')}if(busy){pend.push([text,don,s]);return}
@@ -2028,19 +2129,23 @@ const pend=[];const ask=async(text,don,s=cur)=>{if(cur===s){talked=1;hold('...')
  if(!ai&&!aiOff){busy=1;stat();await aiP;busy=0}
  if(!ai||aiOff||!left()){rq.push([s.i,canned(s,text,don)]);stat();if(pend.length)ask(...pend.shift());return}
  busy=1;quota().n++;save();$('csend').disabled=true;stat();let note='',out=null;
- try{out=clean(await ai.json(prompt(s,text,don),AIMODEL));if(!out)note='대답이 이상하게 왔다. 다시 말 걸어보자.'}
+ try{out=clean(await ai.json(prompt(s,text,don),AIMODEL),s.i);if(out?.memo){const m=S.mm[s.i]||(S.mm[s.i]=[]);if(!m.includes(out.memo)){m.push(out.memo);if(m.length>10)m.shift()}}if(!out)note='대답이 이상하게 왔다. 다시 말 걸어보자.'}
  catch(e){const c=e?.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){aiOff=1;quota().n=Math.max(0,quota().n-1);out=canned(s,text,don)}else note=c==='rate_limited'?'지금 너무 많이 물어봤다. 조금 있다가 다시.':c==='refused'?'그 말에는 대답하기 어렵대. 다른 얘기를 해보자.':c==='session_expired'?'로그인이 풀렸다. 다시 로그인하고 말 걸어줘.':'연결이 끊겼다. 다시 보내보자.'}
  busy=0;$('csend').disabled=false;if(out)rq.push([s.i,out,1]);else{if(cur===s)hold('');mem(s.i).pop();if(cur===s&&!don&&!$('cin').value)$('cin').value=text}stat(note);save();if(pend.length)ask(...pend.shift())};
-const playTalk=()=>{const k=rq.findIndex(x=>x[0]===cur.i);if(k<0||B.sq)return;const[i,d]=rq.splice(k,1)[0],line=d.beats.map(b=>b.say).join(' ');remember(i,'b',line);save();say($('chat2'),line,'bj',cur.name);d.viewers.forEach(v=>bq.unshift([v]));const last=d.beats.at(-1).say;B.scene({beats:d.beats,t:2,talk:1,skip:1,done:()=>{hold(last);am()}});am()};
-$('cf').onsubmit=e=>{e.preventDefault();const t=$('cin').value.trim();if(!t||busy)return;au();$('cin').value='';say($('chat2'),t,'me',S.name);ask(t)};
-let it=0;const watch=dt=>{chT-=dt;if(chT<0){chT=bq.length?1:talked?4.5+R()*3:2.6+R()*2;const p=bq.shift();p?p.length===1?say($('chat2'),p[0]):chat($('chat2'),fun(p),CH.hit,LAUGH):R()<.45?chat($('chat2'),SCH[cur.i],CH.idle):chat($('chat2'),CH.idle)}if(rq.length&&!B.sq)playTalk();it-=dt;if(it<0&&!B.act&&!busy&&!talked){it=6+R()*6;if(!B.ov.length)B.add('say',esc(TALK[cur.i][tk2++%2]),2800)}};
+const playTalk=()=>{const k=rq.findIndex(x=>x[0]===cur.i);if(k<0||B.sq)return;const[i,d]=rq.splice(k,1)[0],line=d.beats.map(b=>b.say).join(' ');remember(i,'b',line);save();say($('chat2'),line,'bj',cur.name);bq=[...d.viewers.map(v=>({nm:v.nm,x:v.x})),...bq];const last=d.beats.at(-1).say;B.scene({beats:d.beats,t:2,talk:1,skip:1,done:()=>{hold(last);am()}});am()};
+$('cf').onsubmit=e=>{e.preventDefault();const t=$('cin').value.trim();if(!t||busy)return;au();$('cin').value='';say($('chat2'),t,'me',S.name);ment={t:now+3.5e4,p:/안녕|ㅎㅇ|하이|반가/.test(t)?MENT.h:/[?？]|뭐|왜|어때/.test(t)?MENT.q:MENT.e};chT=Math.min(chT,1.2);ask(t)};
+let wv=0,wvT=0,ment={t:0,p:null};
+let it=0;const watch=dt=>{chT-=dt;if(chT<0){const iv=gap(wv);chT=bq.length?cl(iv,.45,1.1):iv;const p=bq.shift();p?p.x?say($('chat2'),p.x,0,p.nm):chat($('chat2'),fun(p),CH.hit,LAUGH):crowd($('chat2'),SCH[cur.i],now<ment.t?ment.p:null)}wvT-=dt;if(wvT<0){wvT=1.5;const b=cur.subs*.09+Math.min(S.subs*.01,cur.subs*.5);wv=wv?wv+(b*(.85+R()*.3)-wv)*.3:b;$('vw2').textContent='시청자 '+sh(Math.max(3,wv))}if(rq.length&&!B.sq)playTalk();it-=dt;if(it<0&&!B.act&&!busy&&!talked){it=6+R()*6;if(!B.ov.length)B.add('say',esc(TALK[cur.i][tk2++%TALK[cur.i].length]),2800)}};
 
 /* ---------- 방 꾸미기 ---------- */
 const cost=k=>UP[k].b*18**S.up[k];
-const shop=()=>{$('shop').innerHTML=Object.entries(UP).map(([k,u])=>{const l=S.up[k],mx=l>4;return`<div class="it"><h3>${u.n}</h3><p><b>${u.l[l]}</b></p><div class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<l?'f':''}"></i>`).join('')}</div><p>${u.e(l)}</p>${mx?'<button disabled>최고 단계</button>':`<p>다음: ${u.l[l+1]}<br>${u.e(l+1)}</p><button class="go" data-k="${k}" ${S.money<cost(k)?'disabled':''}>${won(cost(k))}</button>`}</div>`}).join('');const p=probs();$('odds').innerHTML='<tr><th>금액</th><th>확률</th></tr>'+p.map((x,i)=>`<tr><td>${TN[i]}</td><td>${x>=.001?(x*100).toFixed(2):(x*100).toPrecision(2)}%</td></tr>`).join('');$('nm').value=S.name};
+const shop=()=>{$('shop').innerHTML=Object.entries(UP).map(([k,u])=>{const l=S.up[k],mx=l>4;return`<div class="it"><h3>${u.n}</h3><p><b>${u.l[l]}</b></p><div class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<l?'f':''}"></i>`).join('')}</div><p>${u.e(l)}</p>${mx?'<button disabled>최고 단계</button>':`<p>다음: ${u.l[l+1]}<br>${u.e(l+1)}</p><button class="go" data-k="${k}" ${S.money<cost(k)?'disabled':''}>${won(cost(k))}</button>`}</div>`}).join('');const p=probs();$('odds').innerHTML='<tr><th>금액</th><th>확률</th></tr>'+p.map((x,i)=>`<tr><td>${TN[i]}</td><td>${x>=.001?(x*100).toFixed(2):(x*100).toPrecision(2)}%</td></tr>`).join('');setN()};
 $('shop').onclick=e=>{const k=e.target.dataset?.k;if(!k||S.money<cost(k))return;S.money-=cost(k);S.up[k]++;ev('up');sfx.buy();redraw();shop();hud();C.clear();C.play({say:UP[k].l[S.up[k]]+' 샀다!',a:pick(['jump','dance','spin','clap']),p:'🎁'},2,2200,UP[k].n+' 업그레이드');save()};
-$('nm').onchange=()=>{S.name=$('nm').value.trim()||'내 채널';redraw();save()};
-let rs=0;$('rst').onclick=()=>{if(!rs){rs=1;$('rst').textContent='진짜 지울까? 한 번 더 누르면 전부 초기화';setTimeout(()=>{rs=0;$('rst').textContent='처음부터 다시 하기'},4000);return}rs=0;$('rst').textContent='처음부터 다시 하기';const s=S.snd,q=S.ai,mu=S.mus,tt=S.tts;S=fresh();S.snd=s;S.ai=q;S.mus=mu;S.tts=tt;HV.s=HV.m=-1;quests();rank=0;L.rec=[];if(L.st!=='off'){L.st='wait';L.ss.n=0;$('stop').click()}save();redraw();cards(false);hud();shop()};
+const setN=()=>{$('ttl').textContent=title();$('i_t').textContent=title();$('i_n').textContent=S.name};
+let nAfter=null;const names=f=>{nAfter=f||null;$('n_t').value=S.title;$('n_n').value=S.named?S.name:S.name==='내 채널'||S.name==='초보스트리머'?'':S.name;$('n_ok').textContent=f?'방송 시작':'저장';$('np').hidden=false;$('n_t').focus()};
+$('nf').onsubmit=e=>{e.preventDefault();S.name=$('n_n').value.trim()||S.name;S.title=$('n_t').value.trim();S.named=1;$('np').hidden=true;setN();redraw();save();const f=nAfter;nAfter=null;f?.()};
+$('ne').onclick=$('ttl').onclick=()=>names();$('np').onclick=e=>{if(e.target===$('np')){$('np').hidden=true;nAfter=null}};
+let rs=0;$('rst').onclick=()=>{if(!rs){rs=1;$('rst').textContent='진짜 지울까? 한 번 더 누르면 전부 초기화';setTimeout(()=>{rs=0;$('rst').textContent='처음부터 다시 하기'},4000);return}rs=0;$('rst').textContent='처음부터 다시 하기';const s=S.snd,q=S.ai,mu=S.mus,tt=S.tts;S=fresh();S.snd=s;S.ai=q;S.mus=mu;S.tts=tt;HV.s=HV.m=-1;quests();setN();rank=0;L.rec=[];if(L.st!=='off'){L.st='wait';L.ss.n=0;$('stop').click()}save();redraw();cards(false);hud();shop()};
 
 /* 캐릭터 꾸미기 */
 let rt=0;const rseg=()=>{$('rseg').innerHTML=['방','내 캐릭터','채널 설정'].map((x,i)=>`<button data-i="${i}" aria-pressed="${rt===i}">${x}</button>`).join('');$('r0').hidden=rt!==0;$('r1').hidden=rt!==1;$('r2').hidden=rt!==2;if(rt===1)dress()};
@@ -2061,19 +2166,20 @@ const book=()=>{$('seg').innerHTML=['내 리액션','스트리머 리액션','�
 /* ---------- 이동과 진행 ---------- */
 let V='live';
 const show=v=>{V=v;for(const k of['live','tour','watch','room','book'])$('v-'+k).hidden=k!==v;$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(v==='watch'?'tour':v)));
- if(v==='tour')tour();if(v==='room'){shop();rseg()}if(v==='book')book();if(v==='watch'){B.clear();B.set(stBg(cur),cur.look);B.mood=cur.i===4?'flat':cur.i===31?'sleep':'n';B.idle=cur.i===31?AN.sleep:null;$('sn').textContent=cur.name;$('chat2').textContent='';$('chat2').nextElementSibling.hidden=true;$('dp').hidden=true;lo(false);talked=0;bq=[];mem(cur.i).slice(-6).forEach(m=>say($('chat2'),m.x,m.w==='u'?'me':'bj',m.w==='u'?S.name:cur.name));stat();B.voice=cur.i===5?0:[330,260,520,470,130,0,170,300,350,430,280,200,240,560,600,160,380,310,190,410,480,640,210,540,250,180,390,290,220,450,500,150][cur.i];it=2;slist();am()}};
+ if(v==='tour')tour();if(v==='room'){shop();rseg()}if(v==='book')book();if(v==='watch'){B.clear();B.set(stBg(cur),cur.look);B.mood=cur.i===4?'flat':cur.i===31?'sleep':'n';B.idle=cur.i===31?AN.sleep:null;$('sn').textContent=cur.name;$('chat2').textContent='';$('chat2').nextElementSibling.hidden=true;$('dp').hidden=true;lo(false);talked=0;wv=0;wvT=0;ment.t=0;thr.chat2=null;bq=[];mem(cur.i).slice(-6).forEach(m=>say($('chat2'),m.x,m.w==='u'?'me':'bj',m.w==='u'?S.name:cur.name));stat();B.voice=cur.i===5?0:[330,260,520,470,130,0,170,300,350,430,280,200,240,560,600,160,380,310,190,410,480,640,210,540,250,180,390,290,220,450,500,150][cur.i];it=2;slist();am()}};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
-const sb=()=>{for(const k of['snd','mus','tts']){const b=$('s_'+k);b.setAttribute('aria-pressed',S[k]);b.lastChild.textContent=S[k]?'켬':'끔'}};
+const sb=()=>{for(const k of['snd','mus','tts']){const b=$('s_'+k);b.setAttribute('aria-pressed',S[k]);b.lastChild.textContent=S[k]?'켬':'끔'}$('s_cs').lastChild.textContent=['느리게','보통','빠르게'][S.cs??1]};
+$('s_cs').onclick=()=>{S.cs=((S.cs??1)+1)%3;sb();save()};
 for(const k of['snd','mus','tts'])$('s_'+k).onclick=()=>{ctx();S[k]=!S[k];sb();save();if(k==='tts'&&S.tts)tts('후원을 읽어 드립니다')};
 $('snd').onclick=()=>{sb();$('sp').hidden=false;$('sok').focus()};$('sok').onclick=()=>{$('sp').hidden=true};$('how').onclick=()=>{$('sp').hidden=true;tuto(0)};$('eok').onclick=()=>{$('ep').hidden=true};
-for(const id of['sp','ep'])$(id).onclick=e=>{if(e.target===$(id))$(id).hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('sp').hidden=$('ep').hidden=true});
+for(const id of['sp','ep'])$(id).onclick=e=>{if(e.target===$(id))$(id).hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape'){$('sp').hidden=$('ep').hidden=$('np').hidden=true;nAfter=null}});
 addEventListener('pointerdown',()=>ctx(),{once:true});
 /* 처음 온 사람 안내 */
 const TU=[['후원에 리액션하는 방송이다','방송을 켜면 후원이 들어온다. 금액은 100원부터 1,000억원까지 무작위.','happy'],['금액에 맞는 리액션을 고르자','적은 돈에는 가볍게, 큰돈에는 요란하게. 100원에 오열하거나 1억에 고개만 까딱하면 구독자가 떠난다.','wow'],['분위기를 100까지 채우면 피버타임','찰떡을 이어갈수록 화면 아래 분위기가 찬다. 피버타임에는 구독자가 2배로 는다.','star'],['번 돈은 마음대로','다른 방송에 후원하고, 방과 캐릭터를 꾸미고, 단골과 친해지자. 구독자가 늘면 리액션 162개가 차례로 열린다.','heart']];
 let tp=0;const tuto=i=>{tp=i;const t=TU[i];$('tb').innerHTML=`${head(S.look,t[2]).replace('slice','meet')}<h2>${t[0]}</h2><p>${t[1]}</p><div class="dots">${TU.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;$('tn').textContent=i<TU.length-1?'다음':S.tut?'닫기':'방송 시작';$('tp').hidden=false;$('tn').focus()};
 $('tn').onclick=()=>{sfx.card();if(tp<TU.length-1)tuto(tp+1);else{$('tp').hidden=true;if(!S.tut){S.tut=1;save();show('live');$('on').click()}}};
 let last=0;const loop=ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;now+=dt*1000;music();hudTick(dt);if(V==='live'){live(dt);A.tick(dt)}else if(V==='watch'){watch(dt);B.tick(dt)}else if(V==='room')C.tick(dt);requestAnimationFrame(loop)};
-const start=d=>{load(d);rank=rk();redraw();cards(false);quests();$('wp').textContent='방송을 켜면 후원이 들어온다.';hud();sb();show('live');requestAnimationFrame(loop)};
+const start=d=>{load(d);rank=rk();redraw();cards(false);quests();setN();$('wp').textContent='방송을 켜면 후원이 들어온다.';hud();sb();show('live');requestAnimationFrame(loop)};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data);
 }
 </script></body></html>
